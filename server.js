@@ -33,14 +33,14 @@ const verifyAdmin = (req, res, next) => {
 
 // User Signup
 app.post('/api/signup', (req, res) => {
-  const { username, password } = req.body;
+  const { username, email, password } = req.body;
   bcrypt.hash(password, saltRounds, (err, hash) => {
     if (err) {
       return res.status(500).json({ error: 'Error hashing password' });
     }
-    db.run('INSERT INTO users (username, password) VALUES (?, ?)', [username, hash], function(err) {
+    db.run('INSERT INTO users (username, email, password) VALUES (?, ?, ?)', [username, email, hash], function(err) {
       if (err) {
-        return res.status(400).json({ error: 'Username already exists' });
+        return res.status(400).json({ error: 'Username or email already exists' });
       }
       res.status(201).json({ message: 'User created successfully' });
     });
