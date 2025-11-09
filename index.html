@@ -106,17 +106,14 @@
             transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
-        /* Raise hero text slightly to avoid overlap with subtitle and central imagery
-           and use a flex column with a gap so the H1 and paragraph never overlap. */
         .hero-text {
             transform: translateY(-8vh);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.25 rem; /* guaranteed spacing between title and subtitle */
+            gap: 1.25 rem;
         }
 
-        /* Smaller offset and smaller gap on narrow screens so text doesn't sit too high */
         @media (max-width: 768px) {
             .hero-text {
                 transform: translateY(-4vh);
@@ -124,16 +121,15 @@
             }
         }
 
-        /* Use the flex gap for spacing — reset individual margins to avoid conflicts */
         #heroTitle {
             margin: 12;
-            line-height: 1.02; /* keep the tight display look */
+            line-height: 1.02;
         }
 
         #heroSubtitle {
             margin: 3rem;
-            max-width: 44rem;     /* keep line-length reasonable on wide screens */
-            padding: 0 0.25rem;   /* small padding to prevent edge clipping */
+            max-width: 44rem;
+            padding: 0 0.25rem;
         }
 
         @media (max-width: 768px) {
@@ -187,6 +183,18 @@
     </style>
 </head>
 <body>
+    <!-- Auth Links -->
+    <div id="auth-container" class="fixed top-5 left-5 z-50">
+        <div id="auth-links">
+            <a href="/login.html" class="text-white/80 hover:text-white transition-colors duration-300">Log In</a>
+            <span class="text-white/80 mx-2">/</span>
+            <a href="/signup.html" class="text-white/80 hover:text-white transition-colors duration-300">Sign Up</a>
+        </div>
+        <div id="logout-section" class="hidden">
+            <button id="logout-btn" class="text-white/80 hover:text-white transition-colors duration-300">Log Out</button>
+        </div>
+    </div>
+
     <!-- Navigation Stone -->
     <div class="nav-stone" id="navStone">
         <div class="w-full h-full flex items-center justify-center">
@@ -224,57 +232,8 @@
                 Each scent tells a story of finding beauty in transience
             </p>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Silence Card -->
-                <div class="card-hover bg-white/50 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg floating opacity-0 fade-in" style="animation-delay: 0.2s;">
-                    <div class="h-64 bg-cover bg-center" style="background-image: url('resources/silence-porcelain.png');"></div>
-                    <div class="p-6">
-                        <h3 class="font-serif text-2xl mb-2 text-deep-green">Silence</h3>
-                        <p class="text-sm text-stone-gray mb-4">White tea, dry sandalwood</p>
-                        <div class="haiku-text text-xs text-stone-gray mb-6 italic">
-                            Steam whispers silence<br>
-                            porcelain cracks hold stories<br>
-                            tea leaves drift downward
-                        </div>
-                        <button class="btn-outline btn-silence px-6 py-2 rounded-full text-sm font-medium w-full">
-                            Shop Now
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Shadow Card -->
-                <div class="card-hover bg-white/50 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg floating opacity-0 fade-in" style="animation-delay: 0.4s;">
-                    <div class="h-64 bg-cover bg-center" style="background-image: url('resources/shadow-stone.png');"></div>
-                    <div class="p-6">
-                        <h3 class="font-serif text-2xl mb-2 text-deep-green">Shadow</h3>
-                        <p class="text-sm text-stone-gray mb-4">Cool moss, rain-soaked air</p>
-                        <div class="haiku-text text-xs text-stone-gray mb-6 italic">
-                            Dew clings to darkness<br>
-                            stone remembers every step<br>
-                            moss grows in silence
-                        </div>
-                        <button class="btn-outline btn-shadow px-6 py-2 rounded-full text-sm font-medium w-full">
-                            Shop Now
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Stillness Card -->
-                <div class="card-hover bg-white/50 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg floating opacity-0 fade-in" style="animation-delay: 0.6s;">
-                    <div class="h-64 bg-cover bg-center" style="background-image: url('resources/stillness-statue.png');"></div>
-                    <div class="p-6">
-                        <h3 class="font-serif text-2xl mb-2 text-deep-green">Stillness</h3>
-                        <p class="text-sm text-stone-gray mb-4">Warm slate, temple incense</p>
-                        <div class="haiku-text text-xs text-stone-gray mb-6 italic">
-                            Stone Buddha sits still<br>
-                            bamboo shadows dance slowly<br>
-                            incense fades to peace
-                        </div>
-                        <button class="btn-outline btn-stillness px-6 py-2 rounded-full text-sm font-medium w-full">
-                            Shop Now
-                        </button>
-                    </div>
-                </div>
+            <div id="product-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Products will be dynamically inserted here -->
             </div>
         </div>
     </section>
@@ -304,5 +263,67 @@
     </footer>
 
     <script src="main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const productGrid = document.getElementById('product-grid');
+            const authLinks = document.getElementById('auth-links');
+            const logoutSection = document.getElementById('logout-section');
+            const logoutBtn = document.getElementById('logout-btn');
+            const token = document.cookie.split('; ').find(row => row.startsWith('token='));
+
+            if (token) {
+                authLinks.classList.add('hidden');
+                logoutSection.classList.remove('hidden');
+            }
+
+            logoutBtn.addEventListener('click', async () => {
+                await fetch('/api/logout', { method: 'POST' });
+                document.cookie = 'token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                window.location.reload();
+            });
+
+            const response = await fetch('/api/products');
+            const products = await response.json();
+
+            products.forEach((product, index) => {
+                const card = `
+                    <div class="card-hover bg-white/50 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg floating opacity-0 fade-in" style="animation-delay: ${0.2 * (index + 1)}s;">
+                        <div class="h-64 bg-cover bg-center" style="background-image: url('${product.image}');"></div>
+                        <div class="p-6">
+                            <h3 class="font-serif text-2xl mb-2 text-deep-green">${product.name}</h3>
+                            <p class="text-sm text-stone-gray mb-4">${product.description}</p>
+                            <div class="haiku-text text-xs text-stone-gray mb-6 italic">
+                                ${product.haiku.replace(/\\n/g, '<br>')}
+                            </div>
+                            <button onclick="navigateToProduct(${product.id})" class="btn-outline px-6 py-2 rounded-full text-sm font-medium w-full">
+                                Shop Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productGrid.innerHTML += card;
+            });
+
+            // Re-initialize scroll effects for the new dynamic content
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        function navigateToProduct(id) {
+            window.location.href = `/product.html?id=${id}`;
+        }
+    </script>
 </body>
 </html>

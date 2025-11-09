@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Wabi-Sabi Perfume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #F8F6F0;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div id="product-detail" class="w-full max-w-4xl p-8 mx-auto bg-white rounded-lg shadow-md">
+        <!-- Product details will be dynamically inserted here -->
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const productDetail = document.getElementById('product-detail');
+            const productId = new URLSearchParams(window.location.search).get('id');
+            const response = await fetch(`/api/products/${productId}`);
+            const product = await response.json();
+
+            if (product) {
+                productDetail.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-auto rounded-lg">
+                        </div>
+                        <div>
+                            <h1 class="text-4xl font-serif text-gray-800">${product.name}</h1>
+                            <p class="mt-2 text-lg text-gray-600">${product.description}</p>
+                            <p class="mt-4 text-sm text-gray-500 italic">${product.haiku.replace(/\\n/g, '<br>')}</p>
+                            <p class="mt-6 text-xl font-bold text-gray-800">Quantity: ${product.quantity}</p>
+                            <button onclick="window.history.back()" class="mt-8 px-6 py-2 text-white bg-gray-800 rounded-md hover:bg-gray-700">Back</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                productDetail.innerHTML = '<p>Product not found.</p>';
+            }
+        });
+    </script>
+</body>
+</html>
