@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Wabi-Sabi Perfume</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --off-white: #F8F6F0;
+            --muted-grey: #A8A5A0;
+            --deep-green: #4A5D4A;
+            --ochre: #C4A484;
+            --stone-gray: #8B8680;
+            --mist-white: #FDFCF8;
+            --shadow-charcoal: #3A3A3A;
+            --tea-brown: #B8A082;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--off-white);
+            color: var(--shadow-charcoal);
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Crimson Text', serif;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--deep-green), var(--ochre));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-stone {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(168, 165, 160, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-stone:active {
+            transform: scale(0.95);
+            background: rgba(168, 165, 160, 0.5);
+        }
+        
+        .haiku-text {
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+        
+        .lifestyle-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lifestyle-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 2rem;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .lifestyle-image:hover .lifestyle-overlay {
+            transform: translateY(0);
+        }
+        
+        .splide__arrow {
+            background: rgba(168, 165, 160, 0.3);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .splide__arrow svg {
+            fill: var(--stone-gray);
+        }
+        
+        .philosophy-section {
+            background: linear-gradient(135deg, rgba(248, 246, 240, 0.8), rgba(253, 252, 248, 0.9));
+            backdrop-filter: blur(10px);
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        @media (max-width: 768px) {
+            .parallax-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Stone -->
+    <div class="nav-stone" id="navStone">
+        <div class="w-full h-full flex items-center justify-center">
+            <div class="w-2 h-2 bg-stone-gray rounded-full"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="py-16 px-6 text-center">
+        <h1 class="font-serif text-4xl md:text-6xl mb-6 text-gradient opacity-0 fade-in">
+            Our Story
+        </h1>
+        <p class="text-lg text-stone-gray max-w-2xl mx-auto opacity-0 fade-in">
+            In the quiet moments between breaths, in the spaces where light meets shadow,
+            we discover that true beauty lives in what cannot last.
+        </p>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy-section py-16 px-6">
+        <div class="max-w-4xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="opacity-0 fade-in">
+                    <h2 class="font-serif text-3xl mb-6 text-gradient">Wabi-Sabi Philosophy</h2>
+                    <p class="text-stone-gray leading-relaxed mb-6">
+                        Wabi-Sabi finds beauty in imperfection, impermanence, and incompleteness.
+                        It celebrates the cracks in pottery, the patina on aged wood, the fleeting
+                        moment of cherry blossoms falling.
+                    </p>
+                    <p class="text-stone-gray leading-relaxed mb-6">
+                        Our fragrances capture these transient moments—the steam rising from tea,
+                        the dew on morning stone, the incense fading to peace. Each scent is a
+                        meditation on the beauty of what vanishes.
+                    </p>
+                    <div class="haiku-text text-sm italic text-deep-green">
+                        Nothing lasts forever<br>
+                        nothing is ever complete<br>
+                        nothing is perfect
+                    </div>
+                </div>
+                <div class="opacity-0 fade-in">
+                    <div class="h-80 bg-cover bg-center rounded-2xl" style="background-image: url('resources/pottery-fissures.png');"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lifestyle Mood Board -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-3xl md:text-4xl text-center mb-4 text-gradient opacity-0 fade-in">
+                Slow Scent for Slower Time
+            </h2>
+            <p class="text-center text-stone-gray mb-12 opacity-0 fade-in">
+                Moments that invite contemplation and presence
+            </p>
+            
+            <div class="splide" id="lifestyle-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <li class="splide__slide">
+                            <div class="lifestyle-image opacity-0 fade-in" style="background-image: url('resources/tatami-corner.png');">
+                                <div class="lifestyle-overlay">
+                                    <h3 class="font-serif text-xl mb-2">Tatami Corners</h3>
+                                    <p class="text-sm">Minimal spaces for mindful moments</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="lifestyle-image opacity-0 fade-in" style="background-image: url('resources/ginkgo-leaves.png');">
+                                <div class="lifestyle-overlay">
+                                    <h3 class="font-serif text-xl mb-2">Seasonal Cycles</h3>
+                                    <p class="text-sm">Finding beauty in natural transitions</p>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="splide__slide">
+                            <div class="lifestyle-image opacity-0 fade-in" style="background-image: url('resources/pottery-fissures.png');">
+                                <div class="lifestyle-overlay">
+                                    <h3 class="font-serif text-xl mb-2">Kintsugi Beauty</h3>
+                                    <p class="text-sm">Celebrating the art of repair and renewal</p>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Values -->
+    <section class="py-16 px-6 bg-gradient-to-b from-transparent to-white/30">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="font-serif text-3xl md:text-4xl text-center mb-12 text-gradient opacity-0 fade-in">
+                Our Values
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center opacity-0 fade-in">
+                    <div class="w-16 h-16 bg-deep-green/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-8 h-8 bg-deep-green rounded-full"></div>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-deep-green">Natural Ingredients</h3>
+                    <p class="text-stone-gray text-sm leading-relaxed">
+                        Sourced from sustainable farms and wildcrafted with respect for nature's rhythms
+                    </p>
+                </div>
+                
+                <div class="text-center opacity-0 fade-in">
+                    <div class="w-16 h-16 bg-ochre/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-8 h-8 bg-ochre rounded-full"></div>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-ochre">Artisanal Craft</h3>
+                    <p class="text-stone-gray text-sm leading-relaxed">
+                        Each bottle is hand-blended in small batches, honoring traditional techniques
+                    </p>
+                </div>
+                
+                <div class="text-center opacity-0 fade-in">
+                    <div class="w-16 h-16 bg-muted-grey/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <div class="w-8 h-8 bg-muted-grey rounded-full"></div>
+                    </div>
+                    <h3 class="font-serif text-xl mb-3 text-stone-gray">Mindful Consumption</h3>
+                    <p class="text-stone-gray text-sm leading-relaxed">
+                        Encouraging slower, more intentional relationships with scent and self
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 px-6 text-center">
+        <div class="max-w-2xl mx-auto opacity-0 fade-in">
+            <h2 class="font-serif text-3xl md:text-4xl mb-6 text-gradient">
+                Begin Your Journey
+            </h2>
+            <p class="text-lg text-stone-gray mb-8">
+                Discover the fragrances that celebrate the beauty of what cannot last
+            </p>
+            <button onclick="navigateToHome()" class="bg-deep-green text-white px-8 py-3 rounded-full font-medium hover:bg-opacity-90 transition-all duration-300">
+                Explore Fragrances
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 text-center text-stone-gray text-sm">
+        <p>&copy; 2024 Wabi-Sabi Perfume. Crafted with mindfulness.</p>
+    </footer>
+
+    <script>
+        // Initialize Splide carousel
+        document.addEventListener('DOMContentLoaded', function() {
+            new Splide('#lifestyle-carousel', {
+                type: 'loop',
+                perPage: 2,
+                perMove: 1,
+                gap: '2rem',
+                autoplay: true,
+                interval: 4000,
+                pauseOnHover: true,
+                breakpoints: {
+                    768: {
+                        perPage: 1,
+                    }
+                }
+            }).mount();
+            
+            // Fade in animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+        
+        // Navigation functions
+        function navigateToHome() {
+            window.location.href = 'index.html';
+        }
+        
+        // Navigation stone
+        document.getElementById('navStone').addEventListener('click', function() {
+            window.history.back();
+        });
+        
+        // Touch interactions
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>

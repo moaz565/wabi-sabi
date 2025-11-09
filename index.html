@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wabi-Sabi Perfume | Beauty in What Vanishes</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.18.0/matter.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --off-white: #F8F6F0;
+            --muted-grey: #A8A5A0;
+            --deep-green: #4A5D4A;
+            --ochre: #C4A484;
+            --stone-gray: #8B8680;
+            --mist-white: #FDFCF8;
+            --shadow-charcoal: #3A3A3A;
+            --tea-brown: #B8A082;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--off-white);
+            color: var(--shadow-charcoal);
+            overflow-x: hidden;
+        }
+        
+        .font-serif {
+            font-family: 'Crimson Text', serif;
+        }
+        
+        .hero-bg {
+            background-image: url('resources/hero-dawn.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, var(--deep-green), var(--ochre));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--stone-gray);
+            color: var(--stone-gray);
+            transition: all 0.6s ease;
+        }
+        
+        .btn-silence:active {
+            background: linear-gradient(135deg, #E8E4D8, #D4C4A8);
+            color: var(--shadow-charcoal);
+        }
+        
+        .btn-shadow:active {
+            background: linear-gradient(135deg, var(--deep-green), #5A6D5A);
+            color: var(--mist-white);
+        }
+        
+        .btn-stillness:active {
+            background: linear-gradient(135deg, var(--ochre), #B49474);
+            color: var(--shadow-charcoal);
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Raise hero text slightly to avoid overlap with subtitle and central imagery
+           and use a flex column with a gap so the H1 and paragraph never overlap. */
+        .hero-text {
+            transform: translateY(-8vh);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25 rem; /* guaranteed spacing between title and subtitle */
+        }
+
+        /* Smaller offset and smaller gap on narrow screens so text doesn't sit too high */
+        @media (max-width: 768px) {
+            .hero-text {
+                transform: translateY(-4vh);
+                gap: 4 rem;
+            }
+        }
+
+        /* Use the flex gap for spacing — reset individual margins to avoid conflicts */
+        #heroTitle {
+            margin: 12;
+            line-height: 1.02; /* keep the tight display look */
+        }
+
+        #heroSubtitle {
+            margin: 3rem;
+            max-width: 44rem;     /* keep line-length reasonable on wide screens */
+            padding: 0 0.25rem;   /* small padding to prevent edge clipping */
+        }
+
+        @media (max-width: 768px) {
+            #heroTitle {
+                line-height: 1.06;
+            }
+            #heroSubtitle {
+                max-width: 24rem;
+                padding: 0 1rem;
+            }
+        }
+
+        .particle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .nav-stone {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(168, 165, 160, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            z-index: 50;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-stone:active {
+            transform: scale(0.95);
+            background: rgba(168, 165, 160, 0.5);
+        }
+        
+        .haiku-text {
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Stone -->
+    <div class="nav-stone" id="navStone">
+        <div class="w-full h-full flex items-center justify-center">
+            <div class="w-2 h-2 bg-stone-gray rounded-full"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="particle-container" id="particles"></div>
+        
+    <div class="text-center px-6 relative z-10 hero-text">
+            <h1 class="font-serif text-4xl md:text-6xl font-semibold text-white mb-6 opacity-0" id="heroTitle">
+                Beauty in what vanishes
+            </h1>
+            <p class="text-lg md:text-xl text-white/80 max-w-md mx-auto opacity-0" id="heroSubtitle">
+                Finding perfection in imperfection, eternity in the ephemeral
+            </p>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 opacity-0" id="scrollIndicator">
+            <div class="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-white/70 rounded-full mt-2 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fragrance Collection -->
+    <section class="py-16 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="font-serif text-3xl md:text-4xl text-center mb-4 text-gradient opacity-0 fade-in">
+                Three Fragrances
+            </h2>
+            <p class="text-center text-stone-gray mb-12 opacity-0 fade-in">
+                Each scent tells a story of finding beauty in transience
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Silence Card -->
+                <div class="card-hover bg-white/50 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg floating opacity-0 fade-in" style="animation-delay: 0.2s;">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('resources/silence-porcelain.png');"></div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl mb-2 text-deep-green">Silence</h3>
+                        <p class="text-sm text-stone-gray mb-4">White tea, dry sandalwood</p>
+                        <div class="haiku-text text-xs text-stone-gray mb-6 italic">
+                            Steam whispers silence<br>
+                            porcelain cracks hold stories<br>
+                            tea leaves drift downward
+                        </div>
+                        <button class="btn-outline btn-silence px-6 py-2 rounded-full text-sm font-medium w-full">
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Shadow Card -->
+                <div class="card-hover bg-white/50 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg floating opacity-0 fade-in" style="animation-delay: 0.4s;">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('resources/shadow-stone.png');"></div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl mb-2 text-deep-green">Shadow</h3>
+                        <p class="text-sm text-stone-gray mb-4">Cool moss, rain-soaked air</p>
+                        <div class="haiku-text text-xs text-stone-gray mb-6 italic">
+                            Dew clings to darkness<br>
+                            stone remembers every step<br>
+                            moss grows in silence
+                        </div>
+                        <button class="btn-outline btn-shadow px-6 py-2 rounded-full text-sm font-medium w-full">
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Stillness Card -->
+                <div class="card-hover bg-white/50 backdrop-blur-sm rounded-2xl overflow-hidden shadow-lg floating opacity-0 fade-in" style="animation-delay: 0.6s;">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('resources/stillness-statue.png');"></div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl mb-2 text-deep-green">Stillness</h3>
+                        <p class="text-sm text-stone-gray mb-4">Warm slate, temple incense</p>
+                        <div class="haiku-text text-xs text-stone-gray mb-6 italic">
+                            Stone Buddha sits still<br>
+                            bamboo shadows dance slowly<br>
+                            incense fades to peace
+                        </div>
+                        <button class="btn-outline btn-stillness px-6 py-2 rounded-full text-sm font-medium w-full">
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Introduction -->
+    <section class="py-16 px-6 bg-gradient-to-b from-transparent to-white/30">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-serif text-3xl md:text-4xl mb-8 text-gradient opacity-0 fade-in">
+                The Art of Wabi-Sabi
+            </h2>
+            <p class="text-lg text-stone-gray leading-relaxed mb-8 opacity-0 fade-in">
+                In the cracks of porcelain, the patina of aged wood, the fleeting bloom of cherry blossoms—
+                we find beauty not despite imperfection, but because of it. Each fragrance captures a moment
+                of transcendence, a breath of eternity in the ephemeral.
+            </p>
+            <div class="opacity-0 fade-in">
+                <button onclick="navigateToStory()" class="bg-deep-green text-white px-8 py-3 rounded-full font-medium hover:bg-opacity-90 transition-all duration-300">
+                    Discover Our Story
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-6 text-center text-stone-gray text-sm">
+        <p>&copy; 2024 Wabi-Sabi Perfume. Crafted with mindfulness.</p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
