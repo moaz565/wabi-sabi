@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Wabi-Sabi Perfume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #F8F6F0;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="p-8">
+    <div class="max-w-6xl mx-auto bg-white p-8 rounded-lg shadow-md">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Admin Dashboard</h1>
+            <button id="logout-btn" class="px-4 py-2 text-white bg-red-600 rounded-md hover:bg-red-500">Log Out</button>
+        </div>
+
+        <!-- Existing Products -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold mb-4 text-gray-700">Existing Products</h2>
+            <div id="product-list" class="space-y-4">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Add New Product -->
+        <div>
+            <h2 class="text-2xl font-bold mb-4 text-gray-700">Add New Product</h2>
+            <form id="add-product-form" class="space-y-4">
+                <input type="text" name="name" placeholder="Name" required class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                <input type="text" name="description" placeholder="Description" required class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                <textarea name="haiku" placeholder="Haiku (use '\\n' for new lines)" required class="w-full px-3 py-2 border border-gray-300 rounded-md"></textarea>
+                <input type="text" name="image" placeholder="Image URL" required class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                <input type="number" name="quantity" placeholder="Quantity" required class="w-full px-3 py-2 border border-gray-300 rounded-md">
+                <button type="submit" class="w-full px-4 py-2 text-white bg-gray-800 rounded-md hover:bg-gray-700">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const productList = document.getElementById('product-list');
+            const addProductForm = document.getElementById('add-product-form');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            const fetchProducts = async () => {
+                const response = await fetch('/api/products');
+                const products = await response.json();
+                productList.innerHTML = '';
+                products.forEach(product => {
+                    const productEl = document.createElement('div');
+                    productEl.className = 'flex items-center justify-between p-4 border rounded-md';
+                    productEl.innerHTML = `
+                        <div>
+                            <p class="font-bold">${product.name}</p>
+                            <p class="text-sm text-gray-600">Quantity: ${product.quantity}</p>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="number" value="${product.quantity}" class="w-20 px-2 py-1 border border-gray-300 rounded-md">
+                            <button data-id="${product.id}" class="update-btn ml-4 px-4 py-2 text-white bg-blue-600 rounded-md hover:bg-blue-500">Update</button>
+                        </div>
+                    `;
+                    productList.appendChild(productEl);
+                });
+            };
+
+            productList.addEventListener('click', async (e) => {
+                if (e.target.classList.contains('update-btn')) {
+                    const id = e.target.dataset.id;
+                    const quantity = e.target.previousElementSibling.value;
+                    await fetch(`/api/products/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ quantity })
+                    });
+                    fetchProducts();
+                }
+            });
+
+            addProductForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target);
+                const product = Object.fromEntries(formData.entries());
+                await fetch('/api/products', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(product)
+                });
+                e.target.reset();
+                fetchProducts();
+            });
+
+            logoutBtn.addEventListener('click', () => {
+                document.cookie = 'token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                window.location.href = '/login.html';
+            });
+
+            fetchProducts();
+        });
+    </script>
+</body>
+</html>

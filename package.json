@@ -1,0 +1,20 @@
+{
+  "name": "wabi-sabi-perfume",
+  "version": "1.0.0",
+  "description": "A dynamic website for Wabi-Sabi Perfume",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.17.1",
+    "sqlite3": "^5.0.2",
+    "bcrypt": "^5.0.1",
+    "jsonwebtoken": "^8.5.1",
+    "cookie-parser": "^1.4.5"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.12"
+  }
+}
